@@ -1,1 +1,1 @@
- style="display:none;" id="confluence-server-performance">{"serverDuration": 30, "requestCorrelationId": "e85c7a5c742977a5"}</span>
+Welcome to wiki
