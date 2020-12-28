@@ -6,9 +6,11 @@ Directory Structure
 The flight code lives inside the flight/ directory. Here is the structure of this directory:
 
 Directory structure of flight/
-`flight/`
-`├──libraries/`
-`├──make/`
+`
+flight/
+├──libraries/
+├──make/
+`
 `├──modules/`
 `├──pios/`
 `├──Project/`
