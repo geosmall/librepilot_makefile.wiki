@@ -1,4 +1,4 @@
-# ## ### # LibrePilot System Architecture
+# LibrePilot System Architecture
 
 Created by George Small
 Last updated Dec 28, 2020
