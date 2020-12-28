@@ -1,4 +1,3 @@
-<!-- Color keywords -->
 ![bg](red)
 
 # LibrePilot System Architecture
