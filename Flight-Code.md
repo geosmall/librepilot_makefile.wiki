@@ -27,7 +27,7 @@ To get started with development and understand the basic structure there are onl
 | pios/      | Contains PiOS, a hardware abstraction layer (HAL) |
 | targets/   | Contains firmware and bootloader code for supported target boards.  Also, contains configuration options for each target (more details later). |
 
-Boot Process
+### Boot Process
 ```
 Warning!
 The following section is designed to give an overview of the files needed to boot LibrePilot. Unless you absolutely know what you're doing, you should not modify those files. If you do and flash the modified code onto your flight controller, you risk rendering it unusable, especially when modifying the bootloader. The files are simply mentioned to help you understand the boot process.
