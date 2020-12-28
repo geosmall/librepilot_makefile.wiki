@@ -129,8 +129,8 @@ The control algorithm F varies based on vehicle type and also the PathMode reque
 * Velocity - The Autopilot will attempt to maintain a velocity in 3d space.
 * AutoTakeoff - The Autopilot will engage a hardcoded, fully automated takeoff sequence.
 
-It is needless to say that correct function of the autopilot is dependent on a myriad of factors, including but not limited to
+It is needless to say that correct function of the autopilot is dependent on a myriad of factors, including but not limited to:
 
-correct calibration of all sensors
-suitable tuning of Stabilization PID coefficients
-suitable tuning of the Autopilots own control parameters
+* correct calibration of all sensors
+* suitable tuning of Stabilization PID coefficients
+* suitable tuning of the Autopilots own control parameters
