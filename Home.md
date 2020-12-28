@@ -1,3 +1,6 @@
+<!-- Color keywords -->
+![bg](red)
+
 # LibrePilot System Architecture
 
 Created by George Small
