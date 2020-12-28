@@ -5,17 +5,17 @@ On this particular page, we will first take a look at the directory structure so
 Directory Structure
 The flight code lives inside the flight/ directory. Here is the structure of this directory:
 
-Directory structure of flight/
-`
-flight/
-├──libraries/
-├──make/
-`
-`├──modules/`
-`├──pios/`
-`├──Project/`
-`├──targets/`
-`├──templates/`
-`├──tests/`
-`├──uavobjects/`
-`└──uavtalk/`
+```
+flight/  
+├──libraries/  
+├──make/  
+├──modules/  
+├──pios/  
+├──Project/  
+├──targets/  
+├──templates/  
+├──tests/  
+├──uavobjects/  
+└──uavtalk/  
+```
+
