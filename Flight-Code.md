@@ -19,3 +19,10 @@ flight/
 └──uavtalk/  
 ```
 
+To get started with development and understand the basic structure there are only a few directories you'll likely need to know about (don't worry, details will follow):
+
+| Directory  | Contents |
+| ---------- | ----------- |
+| modules/   | Contains modules that comprise all the features of the flight code |
+| pios/      | Contains PiOS, a hardware abstraction layer (HAL) |
+| targets/   | Contains firmware and bootloader code for supported target boards.  Also, contains configuration options for each target (more details later). |
