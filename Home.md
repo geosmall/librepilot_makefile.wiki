@@ -1,3 +1,5 @@
+<body bgcolor="#336655">
+
 # LibrePilot System Architecture
 
 Created by George Small
