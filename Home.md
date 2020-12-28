@@ -16,7 +16,8 @@ A typical UAV or Model Aircraft will be controlled by a human operator with a re
 ## 2 Software Architecture
 
 ![](https://librepilot.atlassian.net/wiki/download/thumbnails/100523730/image2017-6-30_9-39-54.png?version=1&modificationDate=1498808397054&cacheVersion=1&api=v2&width=700&height=485)
-### Figure 2 Software Architecture
+
+Figure 2 Software Architecture
 
 ## 2.1 Ground Control Software
 
@@ -47,6 +48,22 @@ Settings UAVObjects are typically modified only on the GCS, then sent once per m
 
 Data UAVObjects store runtime values such as sensor data, control commands or status information. They are typically only sent from the Flight Firmware to the GCS, usually at periodic intervals. A notable exception are control objects. These are data objects which are used to influence the runtime behavior, such as objects used for the Connection Handshake between GCS and Flight Firmware or for sending specific control commands for example to instruct the Flight Firmware to save a specific Settings Object to Flash memory or to Erase it. Data Objects can be Single- or Multi-Instance objects, examples for the latter are Waypoints in a navigation Route. These are also Control Objects.
 
-
-
 ![](https://librepilot.atlassian.net/wiki/download/attachments/100523730/image2017-6-30_9-40-31.png?version=1&modificationDate=1498808433609&cacheVersion=1&api=v2)
+
+# 3.1 Manual Control
+
+In Manual Control Mode, the ManualControlCommand coming from the control receiver is directly fed to ActuatorDesired. As such the flight controls directly steer the actuators in open loop control. The pilot actuating the control transmitter closes the loop using hand eye coordination or relies on aerodynamic flight stability.
+
+![](https://librepilot.atlassian.net/wiki/download/attachments/100523730/image2017-6-30_9-30-23.png?version=1&modificationDate=1498807824909&cacheVersion=1&api=v2)
+
+# 3.2 Stabilized Control
+
+In Stabilized Control Mode, the ManualControlCommand from the receiver is fed into StabilizationDesired. In Rate mode, a single PID control loop is used for control, while in Attitude mode, two cascaded PID loops are used where the outer loop controls the angular velocity setpoint based on attitude error, and the inner loop controls the actuator based on angular velocity errors.
+
+## 3.2.1 Rate Control
+
+![](https://librepilot.atlassian.net/wiki/download/thumbnails/100523730/image2017-6-30_9-30-48.png?version=1&modificationDate=1498807851151&cacheVersion=1&api=v2&width=1030&height=250)
+
+## 3.2.2 Attitude Control
+
+![](https://librepilot.atlassian.net/wiki/download/thumbnails/100523730/image2017-6-30_9-31-8.png?version=1&modificationDate=1498807870225&cacheVersion=1&api=v2&width=710&height=250)
