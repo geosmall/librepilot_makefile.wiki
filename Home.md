@@ -35,9 +35,9 @@ All data is kept in well defined data containers called UAVObjects, which are de
 
 The UAVTalk protocol is typically used to exchange UAVObjects between components that share the same set of defined objects. Typically the Flight Firmware and the GCS. UAVTalk implements messages to
 
-To send a UAVObject to the other side (with or without request for acknowledgement).
-To request the other side to send a specific UAVObject.
-To acknowledge a received object.
+* To send a UAVObject to the other side (with or without request for acknowledgement).
+* To request the other side to send a specific UAVObject.
+* To acknowledge a received object.
 
 ## 2.3.2 Settings UAVObjects
 
