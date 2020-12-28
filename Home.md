@@ -1,4 +1,4 @@
-![bg](red)
+![bg](#abc123)
 
 # LibrePilot System Architecture
 
