@@ -7,5 +7,8 @@ LibrePilot is an Open Source Avionics Solution for Unmanned Aerial Vehicles (UAV
 
 ## 1 Hardware Architecture
 
+![](https://librepilot.atlassian.net/wiki/download/thumbnails/100523730/image2017-6-30_1-4-45.png?version=1&modificationDate=1498777487600&cacheVersion=1&api=v2&width=700&height=513)
+
+
 
 ![](https://librepilot.atlassian.net/wiki/download/attachments/100523730/image2017-6-30_9-40-31.png?version=1&modificationDate=1498808433609&cacheVersion=1&api=v2)
