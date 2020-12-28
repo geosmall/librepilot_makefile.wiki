@@ -1,4 +1,4 @@
-* LibrePilot System Architecture
+* [LibrePilot System Architecture](https://github.com/geosmall/librepilot_makefile/wiki/LibrePilot-System-Architecture)
 * Architecture
     * Flight Code
         * Modules
