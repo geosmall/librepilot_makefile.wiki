@@ -67,3 +67,28 @@ In Stabilized Control Mode, the ManualControlCommand from the receiver is fed in
 ## 3.2.2 Attitude Control
 
 ![](https://librepilot.atlassian.net/wiki/download/thumbnails/100523730/image2017-6-30_9-31-8.png?version=1&modificationDate=1498807870225&cacheVersion=1&api=v2&width=710&height=250)
+
+# 3.3 Autopilot Control
+
+In control Modes that involve the Autopilot, the craft is flown by the Flight Controller based on the trajectory instructions in the PathDesired UAVObject. This is initialized to the current position in “Position Hold”, set dynamically based on the ManualControlCommand in various assisted flight modes, or might even be set by the Navigation Computer implemented in PathPlanner module, which traverses a conditional graph of waypoint coordinates.
+
+![](https://librepilot.atlassian.net/wiki/download/thumbnails/100523730/image2017-6-30_9-45-43.png?version=1&modificationDate=1498808746194&cacheVersion=1&api=v2&width=753&height=250)
+
+The control algorithm F varies based on vehicle type and also the PathMode requested in the PathDesired UAVObject. At the time of writing this document the supported control modes are:
+
+* GoToEndpoint - The Autopilot will try to hold position at a fixed end-coordinate. If elsewhere, the craft will steer towards the coordinate but not necessarily in a straight line as drift will not be compensated.
+* FollowVector - The Autopilot will try to fly in a straight line from the start to the end-coordinate and possibly beyond. The craft will fly in a straight line and correct any sideways deviation from the desired path.
+* CircleRight,CircleLeft - The Autopilot will try to circle around the end-coordinate in a fixed distance given by the start coordinate. The craft will correct distance deviations.
+* FixedAttitude - The Autopilot will set a fixed attitude as a setpoint for Stabilization - regardless of orientation or velocity.
+* SetAccessory - The Autopilot will set auxiliary output channels, for example to blink lights, open payload bays, lower or rise gear, ...
+* DisarmAlarm - The Autopilot will initiate an autonomous disarming sequence which will cut power/fuel to all engines. Useful after landing...
+* Land - The Autopilot will engage a hardcoded, fully automated landing sequence.
+* Brake - This is used internally by assisted flight modes to slow down.
+* Velocity - The Autopilot will attempt to maintain a velocity in 3d space.
+* AutoTakeoff - The Autopilot will engage a hardcoded, fully automated takeoff sequence.
+
+It is needless to say that correct function of the autopilot is dependent on a myriad of factors, including but not limited to
+
+correct calibration of all sensors
+suitable tuning of Stabilization PID coefficients
+suitable tuning of the Autopilots own control parameters
