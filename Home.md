@@ -1,5 +1,3 @@
-<body bgcolor="#336655">
-
 # LibrePilot System Architecture
 
 Created by George Small
@@ -9,7 +7,7 @@ LibrePilot is an Open Source Avionics Solution for Unmanned Aerial Vehicles (UAV
 
 ## 1 Hardware Architecture
 
-![](https://librepilot.atlassian.net/wiki/download/thumbnails/100523730/image2017-6-30_1-4-45.png?width=700&height=513)
+![Foo](https://librepilot.atlassian.net/wiki/download/thumbnails/100523730/image2017-6-30_1-4-45.png?width=700&height=513)
 
 Figure 1 Hardware Architecture
 
