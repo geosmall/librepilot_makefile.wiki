@@ -30,7 +30,7 @@ The LibrePilot Flight Firmware utilizes a hardware abstraction layer named “Pi
 
 All data is kept in well defined data containers called UAVObjects, which are defined at compile time using XML-description. Both persistent settings and transient run time data is kept in UAVObjects. Any defined UAVObject can be exchanged and modified by both GCS and Flight Firmware based on defined policies. Typically this is usually done using the UAVTalk Protocol.
 
-## 2.3.1 UAVTalk protocol
+### 2.3.1 UAVTalk protocol
 
 The UAVTalk protocol is typically used to exchange UAVObjects between components that share the same set of defined objects. Typically the Flight Firmware and the GCS. UAVTalk implements messages to
 
@@ -38,31 +38,75 @@ The UAVTalk protocol is typically used to exchange UAVObjects between components
 * To request the other side to send a specific UAVObject.
 * To acknowledge a received object.
 
-## 2.3.2 Settings UAVObjects
+### 2.3.2 Settings UAVObjects
 
 Settings UAVObjects are typically modified only on the GCS, then sent once per modification to the Flight Firmware. They are loaded at boot Time from Non Volatile Memory on the flight controller. The GCS can instruct the Flight Firmware to store such a UAVObject to Non volatile Memory. All settings are retrieved from the Flight Controller by the GCS when a new connection is established to synchronize the configuration. In the GCS, Settings can also be exported to or imported from disk.
 
-## 2.3.3 Data UAVObjects
+### 2.3.3 Data UAVObjects
 
 Data UAVObjects store runtime values such as sensor data, control commands or status information. They are typically only sent from the Flight Firmware to the GCS, usually at periodic intervals. A notable exception are control objects. These are data objects which are used to influence the runtime behavior, such as objects used for the Connection Handshake between GCS and Flight Firmware or for sending specific control commands for example to instruct the Flight Firmware to save a specific Settings Object to Flash memory or to Erase it. Data Objects can be Single- or Multi-Instance objects, examples for the latter are Waypoints in a navigation Route. These are also Control Objects.
 
+## 2.4 GCS Plugins
+
+Software components of the GCS are implemented as Plugins. Each plugin defines optional user interface widgets, which can be displayed on a tab within the GCS. For each plugin one or multiple widgets can be configured, each with its own settings.
+Examples for plugins are:
+
+Primary Flight Display - It displays an artificial horizon as well as a large amount of data
+OPMap - It displays a world map and the location of the vehicle as well as waypoints and other locations on it.
+System health - It displays a colorful display of the state of various alarms.
+Scope - Scopes can graphically display the content of any UAVObject such as sensor data at runtime, as well as log their contents to a CSV file.
+UAVObjectBrowser - The UAVObjctBrowser allows to display and modify the contents of every defined UAVObject, instruct the Flight Firmware to load, save or dele a UAVObject from Flash memory, and modify the data transfer rules and intervals for all UAVObjects.
+...
+
+Plugins usually operate on one or more UAVObjects which are either read and displayed or modified or both. Each modification of any UAVObject - for example when it is received from the flight firmware or modified by another plugin - triggers an event which any plugin can respond to.
+
+## 2.5 Flight Firmware Modules
+
+Software components within the Flight Firmware are implemented as Modules. Modules can exist both in form of threads or callback functions.
+Their execution can be triggered either by hardware events (such as availability of new sensor data) or by the update of specific UAVObjects.
+Modules communicate exclusively using UAVObjects, both between each other and with the GCS.
+Examples for Firmware modules are:
+
+* Sensors Module - This module receives data from the controllers on board sensors such as Gyroscope, Accelerometer and stores the measurement data in their respective UAVObjects: GyroSensor, AccelSensor, ...
+* Receiver Module - This module receives data from the connected flight control receiver, verifies its integrity and possible failsafe situations and stores the result in respective UAVObjects: ManualControlCommand
+* ManualControl Module - This module interprets the data in ManualControlCommand and sets other UAVObjects based on the flight mode and control input. This includes the FlightStatus UAVObject itself which stores the current flight mode, engine arming state, etc..
+* StateEstimation Module - This module fuses data from various sensors using filters and calculates derived state information. The most important derived state UAVObject is AttitudeState which holds the vehicles orientation in 3d space. The Attitude can not be measured directly but only using one of several implemented filters.
+* Stabilization Module - This module reads the control set point for flight control from the StabilizationDesired UAVObject - set for example by the PathFollower or by ManualControl - and calculates the required control output stored in the ActuatorDesired UAVObject
+* Actuators Module - This module reads the desired control output from ActuatorDesired, applies the Mixer Matrix and drives servos and engines accordingly.
+* Telemetry Module - This module is responsible for exchanging and synchronizing UAVobjects with the GCS utilizing a com device.
+* PathPlanner - This module implements the navigation computer as a state machine. Waypoints and pathactions are interpreted to define behaviors and transition conditions. The current behavior is written to the PathDesired UAVObject, and then interpreted by the
+* PathFollower - This module is the “autopilot” of the flight controller. It interprets the behavior in PathDesired which - depending on flight mode - can be set by either the ManualControl module or by the PathPlanner navigation computer. It runs vehicle specific control loops and eventually calculates the set point for the flight stabilization stored in StabilizationDesired.
+* ...
+
+# 3 Control Architecture
+
+The control architecture is dependent on flight mode and settings. This document describes a few noteworthy examples and how they are implemented.
+All Modes share a common vehicle agnostic control channel abstraction, where each control channel can assume values between -1 and +1. The following control channels are defined, as seen in the ActuatorDesired UAVObject:
+
+Roll - Defines the control command for rotation around the X axis, mapped to actuators for example using aileron servos or differential thrust between left and right rotors. 0 means neutral, +1 means maximum clockwise rotation, -1 means maximum counter clockwise rotation.
+Pitch - Defines the control command for rotation around the Y axis, mapped to actuators for example using elevator servos or differential thrust between back and front rotors. 0 means neural, +1 means maximum nose up rotation, -1 means maximum nose down rotation.
+Yaw - Defines the control command for rotation around the Z axis, mapped to actuators for example using rudder servo or differential thrust between clockwise and counter clockwise rotating rotors, or speed of a tail-propeller. 0 means neutral, +1 means maximum nose right rotation, -1 means maximum nose left rotation.
+Thrust - Defines the control command for the actuator that controls energy. For a fixed wing or multirotor craft this might be collective engine throttle, for a glider it might be applied in reverse to breaking flaps. For a helicopter it might be collective pitch. 0 means neutral, +1 means maximum positive thrust (full throttle) -1 means maximum negative thrust (maximum break or reverse thrust)
+
+These virtual control channels are mapped to physical actuators using a Mixer Matrix which is stored in the MixerSettings UAVObject along with information about the channel type.
+
 ![](https://librepilot.atlassian.net/wiki/download/attachments/100523730/image2017-6-30_9-40-31.png?version=1&modificationDate=1498808433609&cacheVersion=1&api=v2)
 
-# 3.1 Manual Control
+## 3.1 Manual Control
 
 In Manual Control Mode, the ManualControlCommand coming from the control receiver is directly fed to ActuatorDesired. As such the flight controls directly steer the actuators in open loop control. The pilot actuating the control transmitter closes the loop using hand eye coordination or relies on aerodynamic flight stability.
 
 ![](https://librepilot.atlassian.net/wiki/download/attachments/100523730/image2017-6-30_9-30-23.png?version=1&modificationDate=1498807824909&cacheVersion=1&api=v2)
 
-# 3.2 Stabilized Control
+## 3.2 Stabilized Control
 
 In Stabilized Control Mode, the ManualControlCommand from the receiver is fed into StabilizationDesired. In Rate mode, a single PID control loop is used for control, while in Attitude mode, two cascaded PID loops are used where the outer loop controls the angular velocity setpoint based on attitude error, and the inner loop controls the actuator based on angular velocity errors.
 
-## 3.2.1 Rate Control
+### 3.2.1 Rate Control
 
 ![](https://librepilot.atlassian.net/wiki/download/thumbnails/100523730/image2017-6-30_9-30-48.png?version=1&modificationDate=1498807851151&cacheVersion=1&api=v2&width=1030&height=250)
 
-## 3.2.2 Attitude Control
+### 3.2.2 Attitude Control
 
 ![](https://librepilot.atlassian.net/wiki/download/thumbnails/100523730/image2017-6-30_9-31-8.png?version=1&modificationDate=1498807870225&cacheVersion=1&api=v2&width=710&height=250)
 
