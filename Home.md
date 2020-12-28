@@ -1,4 +1,14 @@
-Created by George Small  
-Last updated Dec 28, 2020
-
-LibrePilot is an Open Source Avionics Solution for Unmanned Aerial Vehicles (UAV), Model Aircraft and other robots. It implements sensor fusion as well as fully configurable Steering, Control, Guidance and autonomous Navigation and runs on a flight controller circuit board. It interfaces with remote control receivers, GPS, IMU, Barometer and other sensors and controls a number of actuators such as brushless engines, navigation lights, buzzers, servos, etc...
+1. * LibrePilot System Architecture
+1. * Architecture
+1. * Flight Code
+1. * Modules
+1. * UAVObjects
+1. * UAVTalk
+1. * Firmware development
+1. * Debugging the Flight Code
+1. * INS13 - GPS Navigation
+1. * Git Workflow
+1. * Windows Building and Packaging
+1. * Linux - Building and Packaging
+1. * Mac - Building and Packaging
+1. * Make basics
