@@ -15,4 +15,4 @@ The UAVTalk protocol implements the low level communication between the GCS and 
 | Message part | Field | Length (bytes) | Value |
 | ----------- | ---- | ------------- | :---- |
 | | Sync Val | 1 | 0x3C |
-| | Message Type | 1 | Lower nibble means the kind of message: <br /> 0x0 Object Data (OBJ) <br /> 0x1 Object request (OBJ_REQ) <br /> 0x2 Object with acknowledge request (OBJ_ACK) <br /> 0x3 Acknowledge (ACK) <br /> 0x4 Negative-Acknowledge (NACK) <br /> <br /> Higher nibble has the following meaning <br /> bits 5-7 Protocol version ( current version is 2, 0x20) <br /> bit 8 (0x80) indicates a timestamped message. |
+| | Message Type | 1 | Lower nibble means the kind of message: <br /> * 0x0 Object Data (OBJ) <br /> * 0x1 Object request (OBJ_REQ) <br /> * 0x2 Object with acknowledge request (OBJ_ACK) <br /> * 0x3 Acknowledge (ACK) <br /> 0x4 Negative-Acknowledge (NACK) <br /> <br /> Higher nibble has the following meaning <br /> * bits 5-7 Protocol version ( current version is 2, 0x20) <br /> * bit 8 (0x80) indicates a timestamped message. |
