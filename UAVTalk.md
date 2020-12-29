@@ -13,7 +13,7 @@ To support a variety of data objects, the low level protocol is not aware of the
 The UAVTalk protocol implements the low level communication between the GCS and the autopilot. It simply provides the transport of the data structures defined by the UAVObjects. To make the addition of UAVObjects easier, the UAVTalk protocol does not need to know the details of the data structure as this is handled by the UAVObject instead. UAVTalk is only responsible of sending byte arrays and routing received byte arrays to the correct object for unpacking.
 
 | Message part | Field | Length (bytes) | Value |
-| ----------- | ---- | ------------- | :---- |
+| ----------- | ---- | :-------------: | :---- |
 | | Sync Val | 1 | 0x3C |
 | Header.1 | Message Type | 1 | Lower nibble means the kind of message:<br /> <ul><li>0x0 Object Data (OBJ)</li> <li>0x1 Object request (OBJ_REQ)</li> <li>0x2 Object with acknowledge request (OBJ_ACK)</li> <li>0x3 Acknowledge (ACK)</li><li>0x4 Negative-Acknowledge (NACK)</li></ul> Higher nibble has the following meaning:<br /><ul><li>bits 5-7 Protocol version ( current version is 2, 0x20)</li> <li>bit 8 (0x80) indicates a timestamped message</li></ul>|
 | Header.2 | Length | 2 | Not needed since object ID predicts this but needed for blind parsing.<br />Length of header and data, not checksum.|
