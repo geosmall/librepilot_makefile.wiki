@@ -9,5 +9,5 @@ To support a variety of data objects, the low level protocol is not aware of the
 
 ![](https://librepilot.atlassian.net/wiki/download/attachments/8552471/UAVTalkPicture.png?version=1&modificationDate=1447577838561&cacheVersion=1&api=v2)
 
-The UAVTalk Protocol
+### The UAVTalk Protocol
 The UAVTalk protocol implements the low level communication between the GCS and the autopilot. It simply provides the transport of the data structures defined by the UAVObjects. To make the addition of UAVObjects easier, the UAVTalk protocol does not need to know the details of the data structure as this is handled by the UAVObject instead. UAVTalk is only responsible of sending byte arrays and routing received byte arrays to the correct object for unpacking.
