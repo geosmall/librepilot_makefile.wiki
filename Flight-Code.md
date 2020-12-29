@@ -38,3 +38,11 @@ Sometimes the best point for starting to learn about how a program works is the 
 So, one of the first questions someone with any C/C++ experience is likely to have when they look at all those files and directories is: "Where is main()?"
 
 The answer lies in the targets/ directory. Each processor (or, more precisely, each target board) has its own firmware and bootloader directories. So actually, there are two main functions, one for the bootloader and one for the firmware.
+
+```diff
+- text in red
++ text in green
+! text in orange
+# text in gray
+@@ text in purple (and bold)@@
+```
