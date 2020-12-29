@@ -36,10 +36,10 @@ The answer is the MODULE_INITCALL macro, defined in flight/pios/inc/pios_initcal
 
 On startup, the System module calls another macro - MODULE_INITIALISE_ALL - which loops through all initialization function pointers and calls the functions they point to. Remember, this is possible because all initialize functions are put in one place (the .initcall section). As mentioned before, a few lines later, the System module calls the MODULE_TASKCREATE_ALL macro, which in turn loops through all the start function pointers and calls the corresponding functions.
 
-| :white_check_mark: Fun Fact |
+| :large_blue_diamond: Fun Fact |
 | :--- |
 | The Linux kernel makes use of pretty much the same initcall mechanism. You can find a more detailed description of how it works [here](https://0xax.gitbooks.io/linux-insides/content/Concepts/linux-cpu-3.html). |
 
-| :white_check_mark: Tip |
+| :large_blue_diamond: Tip |
 | :--- |
 | Have a look at the LibrePilot System Architecture page in the Developer Manual section of the documentation for descriptions of a few important modules. |
