@@ -1,6 +1,6 @@
 * [LibrePilot System Architecture](https://github.com/geosmall/librepilot_makefile/wiki/LibrePilot-System-Architecture)
 * Architecture
-    * Flight Code
+    * [Flight Code](https://github.com/geosmall/librepilot_makefile/wiki/Flight-Code)
         * Modules
     * UAVObjects
     * UAVTalk
