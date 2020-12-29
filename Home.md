@@ -1,5 +1,5 @@
 * [LibrePilot System Architecture](https://github.com/geosmall/librepilot_makefile/wiki/LibrePilot-System-Architecture)
-* Architecture
+* [Architecture](https://github.com/geosmall/librepilot_makefile/wiki/Flight-Code)
     * [Flight Code](https://github.com/geosmall/librepilot_makefile/wiki/Flight-Code)
         * [Modules](https://github.com/geosmall/librepilot_makefile/wiki/Modules)
     * [UAVObjects](https://github.com/geosmall/librepilot_makefile/wiki/UAVObjects)
