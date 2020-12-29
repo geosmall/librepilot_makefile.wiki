@@ -29,8 +29,7 @@ To get started with development and understand the basic structure there are onl
 
 ### Boot Process
 
-| `diff
-- text in red` |
+| Warning! |
 | :------- |
 |The following section is designed to give an overview of the files needed to boot LibrePilot. Unless you absolutely know what you're doing, you should not modify those files. If you do and flash the modified code onto your flight controller, you risk rendering it unusable, especially when modifying the bootloader. The files are simply mentioned to help you understand the boot process.|
 
@@ -39,11 +38,3 @@ Sometimes the best point for starting to learn about how a program works is the 
 So, one of the first questions someone with any C/C++ experience is likely to have when they look at all those files and directories is: "Where is main()?"
 
 The answer lies in the targets/ directory. Each processor (or, more precisely, each target board) has its own firmware and bootloader directories. So actually, there are two main functions, one for the bootloader and one for the firmware.
-
-```diff
-- text in red
-+ text in green
-! text in orange
-# text in gray
-@@ text in purple (and bold)@@
-```
