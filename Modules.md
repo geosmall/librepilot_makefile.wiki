@@ -40,3 +40,6 @@ On startup, the System module calls another macro - MODULE_INITIALISE_ALL - whic
 | :--- |
 | The Linux kernel makes use of pretty much the same initcall mechanism. You can find a more detailed description of how it works [here](https://0xax.gitbooks.io/linux-insides/content/Concepts/linux-cpu-3.html). |
 
+| :white_check_mark: Tip |
+| :--- |
+| Have a look at the LibrePilot System Architecture page in the Developer Manual section of the documentation for descriptions of a few important modules. |
