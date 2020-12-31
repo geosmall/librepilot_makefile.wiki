@@ -80,7 +80,7 @@ Object metadata can be requested and sent by using the ObjectId +1. The metadata
 | **gcsTelemetryUpdatePeriod** | 16 | | | Update period used by the GCS (only if telemetry mode is PERIODIC) |
 | **loggingUpdatePeriod** | 16 | | | Update period used by the logging module (only if logging mode is PERIODIC) |
 
-UavUopdateMode:
+### UavUopdateMode:
 ```c
 UPDATEMODE_MANUAL = 0, /** Manually update object, by calling the updated() function */
 UPDATEMODE_PERIODIC = 1, /** Automatically update object at periodic intervals */
@@ -88,7 +88,7 @@ UPDATEMODE_ONCHANGE = 2, /** Only update object when its data changes */
 UPDATEMODE_THROTTLED = 3 /** Object is updated on change, but not more often than the interval time */
 ```
 
-Telemetry handshake
+### Telemetry handshake
 Telemetry between Copter Control and GCS over a serial link is established by a sequence of changes in the Status field of the FlightTelemetryStatus and GCSTelemetryStatus UAVObjects.  The sequence passes through Status values DISCONNECTED = 0, HANDSHAKEREQ = 1, HANDSHAKEACK = 2, and CONNECTED = 3 as in this example from the Feb 1, 2012 release.
 
 In a Serial Data Monitor the transmission looks like this:
