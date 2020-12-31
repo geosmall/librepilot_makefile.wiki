@@ -118,7 +118,7 @@ Port opened by process "openpilotgcs.exe" (PID: 2812)
 
 An explanation of the above data is described in the next table:
 | Side | Sync Val | Message Type | Length | Object ID | Data | Checksum | Comment |
-| :--: | :------: | :----------: | :----: | :-------: | :--: | :------: | :-----: |
+| :--: | :------: | :----------: | :----: | :-------: | :--: | :------: | :------ |
 | CC | 3C | 22 | 1D 00 | E8 B7 75 3F | <sub>**00** 00 00 00 00 00 00<br />00 00 00 00 00 00 00<br />00 00 00 00 00 00 00</sub> | E5 | CC sends Disconnected<br />Status and Object<br />Acknowledge Request |
 | CC | 3C | 23 | 08 00 | E4 46 C3 B6 | | 1B | CC responds<br />Object Acknowledge |
 | CC | 3C | 23 | 08 00 | E4 46 C3 B6 | | 1B | CC respond<br />Object Acknowledge |
