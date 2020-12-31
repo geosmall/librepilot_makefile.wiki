@@ -22,9 +22,10 @@ The UAVTalk protocol implements the low level communication between the GCS and 
 | Header.5 | Timestamp <br /> (only if Message Type && 0x80) | 2 | Timestamp for timestamped objects (not handled by GCS) |
 | Data | Data | 0-255 | Serialized (packed) object. The length of data is inherent knowledge about that particular object's size as identified by ObjectID. Be aware that before serializing the object, the parser sorts the fields according to length.|
 | Checksum | Checksum | 1 | CRC-8 checksum (Header and Data) |
+  
 There are currently a total of three different type of transactions, each one is described below.
 
-The data field is packed with values stored as little endian.  This is consistent with x86, and ARM in the default little endian mode, but requires translation for big endian processors.
+**The data field is packed with values stored as little endian.  This is consistent with x86, and ARM in the default little endian mode, but requires translation for big endian processors.**
 
 ### Protocol Version
 Bits 7 to 4 of the message type field are used to indicate the UAVTalk version used in the message. Packets with unrecognized protocol versions should be ignored.
