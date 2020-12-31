@@ -126,8 +126,9 @@ An explanation of the above data is described in the next table:
 | GCS | 3C | 23 | 08 00 | E8 B7 75 3F | | 73 | GCS respond<br />Object Acknowledge |
 | CC | | Obj<br />acknowledge<br />request | 30 | Flight<br />Telemetry<br />Stats | | |
 | GCS | | Obj<br />acknowledge<br />response | 8 | Flight<br />Telemetry<br />Stats | | |
-| | 3C | 22 | 1D 00 | E4 46 C3 B6 |<sub>**01** 00 00 10 41 00 00<br />F0 41 00 00 00 00 00<br />00 00 00 00 00 00 00</sub> | B2 | GCS sends<br />Handshake Request<br />and Object<br />Acknowledge request |
-| | | Obj<br />acknowledge<br />request | 30 | GCS<br />Telemetry<br />Stats |
+| GCS | 3C | 22 | 1D 00 | E4 46 C3 B6 |<sub>**01** 00 00 10 41 00 00<br />F0 41 00 00 00 00 00<br />00 00 00 00 00 00 00</sub> | B2 | GCS sends<br />Handshake Request<br />and Object<br />Acknowledge request |
+| GCS | | Obj<br />acknowledge<br />request | 30 | GCS<br />Telemetry<br />Stats |
+| CC | | Obj<br />acknowledge<br />response  | 8 | GCS<br />Telemetry<br />Stats |
 
 As you can see, every time that GCS sends an Object, it sends an Object Acknowledge Request which is responded to by the CC, and vice versa. The other important things are that the order of the bytes of Length and Object Id are swapped (ie. 0x0800 = d8), and the first byte of the data (in boldface font) represents the Status byte.
 
