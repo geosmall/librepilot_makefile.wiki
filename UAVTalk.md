@@ -68,7 +68,7 @@ The UAVTalk layer is also responsible for periodic object updates. Each register
 Object metadata can be requested and sent by using the ObjectId +1. The metadata object has the same format as a normal object with instance 0 and the metadata fields in the following format:
 
 | Field | Field length (bit) | Flag details | Flag Length (bit) | Value |
-| :-----------: | :----: | :-------------: | :----: | :----: |
+| :-----------: | :----: | :-------------: | :----: | :---- |
 | Flags | 16 | access | 1 | Defines the access level for the local transactions (readonly=0 and readwrite=1) |
 | Flags | 16 | gcsAccess | 1 | Defines the access level for the local GCS transactions (readonly=0 and readwrite=1), not used in the flight s/w |
 | Flags | 16 | telemetryAcked | 1 | Defines if an ack is required for the transactions of this object (1:acked, 0:not acked) |
