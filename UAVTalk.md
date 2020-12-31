@@ -119,7 +119,7 @@ Port opened by process "openpilotgcs.exe" (PID: 2812)
 An explanation of the above data is described in the next table:
 | Side | Sync Val | Message Type | Length | Object ID | Data | Checksum | Comment |
 | :--: | :------: | :----------: | :----: | :-------: | :--: | :------: | :-----: |
-| CC | 3C | 22 | 1D 00 | E8 B7 75 3F | 00 00 00 00 00 00 00<br />00 00 00 00 00 00 00<br />00 00 00 00 00 00 00 | E5 | CC sends Disconnected Status and Object Acknowledge Request |
+| CC | 3C | 22 | 1D 00 | E8 B7 75 3F | **00** 00 00 00 00 00 00<br />00 00 00 00 00 00 00<br />00 00 00 00 00 00 00 | E5 | CC sends Disconnected<br />Status and Object<br />Acknowledge Request |
 
 As you can see, every time that GCS sends an Object, it sends an Object Acknowledge Request which is responded to by the CC, and vice versa. The other important things are that the order of the bytes of Length and Object Id are swapped (ie. 0x0800 = d8), and the first byte of the data (in boldface font) represents the Status byte.
 
