@@ -78,7 +78,7 @@ Object metadata can be requested and sent by using the ObjectId +1. The metadata
 | **Flags** | 16 | LoggingUpdateMode | 2 | Update mode used by the logging module (UAVObjUpdateMode) |
 | **flightTelemetryUpdatePeriod** | 16 | | | Defines flags for update and logging modes and whether an update should be ACK'd (bits defined above) |
 | **gcsTelemetryUpdatePeriod** | 16 | | | Update period used by the GCS (only if telemetry mode is PERIODIC) |
-| **loggingUpdatePeriod** | 16 | Update period used by the logging module (only if logging mode is PERIODIC) |
+| **loggingUpdatePeriod** | 16 | | | Update period used by the logging module (only if logging mode is PERIODIC) |
 
 As you can see, every time that GCS sends an Object, it sends an Object Acknowledge Request which is responded to by the CC, and vice versa. The other important things are that the order of the bytes of Length and Object Id are swapped (ie. 0x0800 = d8), and the first byte of the data (in boldface font) represents the Status byte.
 
