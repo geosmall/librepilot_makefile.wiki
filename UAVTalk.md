@@ -69,13 +69,13 @@ Object metadata can be requested and sent by using the ObjectId +1. The metadata
 
 | Field | Field length (bit) | Flag details | Flag Length (bit) | Value |
 | :-----------: | :----: | :-------------: | :----: | :---- |
-| **Flags** | 16 | access | 1 | Defines the access level for the local transactions (readonly=0 and readwrite=1) |
-| **Flags** | 16 | gcsAccess | 1 | Defines the access level for the local GCS transactions (readonly=0 and readwrite=1), not used in the flight s/w |
-| **Flags** | 16 | telemetryAcked | 1 | Defines if an ack is required for the transactions of this object (1:acked, 0:not acked) |
-| **Flags** | 16 | gcsTelemetryAcked | 1 | Defines if an ack is required for the transactions of this object (1:acked, 0:not acked)
-| **Flags** | 16 | telemetryUpdateMode | 2 | Update mode used by the telemetry module (UAVObjUpdateMode) |
-| **Flags** | 16 | gcsTelemetryUpdateMode | 2 | Update mode used by the GCS (UAVObjUpdateMode) |
-| **Flags** | 16 | LoggingUpdateMode | 2 | Update mode used by the logging module (UAVObjUpdateMode) |
+| **Flags.1** | 16 | access | 1 | Defines the access level for the local transactions (readonly=0 and readwrite=1) |
+| **Flags.2** | | gcsAccess | 1 | Defines the access level for the local GCS transactions (readonly=0 and readwrite=1), not used in the flight s/w |
+| **Flags.3** | | telemetryAcked | 1 | Defines if an ack is required for the transactions of this object (1:acked, 0:not acked) |
+| **Flags.4** | | gcsTelemetryAcked | 1 | Defines if an ack is required for the transactions of this object (1:acked, 0:not acked)
+| **Flags.5** | | telemetryUpdateMode | 2 | Update mode used by the telemetry module (UAVObjUpdateMode) |
+| **Flags.6** | | gcsTelemetryUpdateMode | 2 | Update mode used by the GCS (UAVObjUpdateMode) |
+| **Flags.7** | | LoggingUpdateMode | 2 | Update mode used by the logging module (UAVObjUpdateMode) |
 | **flightTelemetryUpdatePeriod** | 16 | | | Defines flags for update and logging modes and whether an update should be ACK'd (bits defined above) |
 | **gcsTelemetryUpdatePeriod** | 16 | | | Update period used by the GCS (only if telemetry mode is PERIODIC) |
 | **loggingUpdatePeriod** | 16 | | | Update period used by the logging module (only if logging mode is PERIODIC) |
