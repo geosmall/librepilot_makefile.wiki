@@ -69,9 +69,9 @@ Object metadata can be requested and sent by using the ObjectId +1. The metadata
 
 | Field | Field length (bit) | Flag details | Flag Length (bit) | Value |
 | :-----------: | :----: | :-------------: | :----: | :----: |
-| | | access | 1 | Defines the access level for the local transactions (readonly=0 and readwrite=1) |
-| | | gcsAccess | 1 | Defines the access level for the local GCS transactions (readonly=0 and readwrite=1), not used in the flight s/w |
-| | | telemetryAcked | 1 | Defines if an ack is required for the transactions of this object (1:acked, 0:not acked) |
+| Flags | 16 | access | 1 | Defines the access level for the local transactions (readonly=0 and readwrite=1) |
+| Flags | 16 | gcsAccess | 1 | Defines the access level for the local GCS transactions (readonly=0 and readwrite=1), not used in the flight s/w |
+| Flags | 16 | telemetryAcked | 1 | Defines if an ack is required for the transactions of this object (1:acked, 0:not acked) |
 
 As you can see, every time that GCS sends an Object, it sends an Object Acknowledge Request which is responded to by the CC, and vice versa. The other important things are that the order of the bytes of Length and Object Id are swapped (ie. 0x0800 = d8), and the first byte of the data (in boldface font) represents the Status byte.
 
