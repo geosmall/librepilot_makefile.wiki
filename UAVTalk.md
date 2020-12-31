@@ -79,6 +79,35 @@ Object metadata can be requested and sent by using the ObjectId +1. The metadata
 | **flightTelemetryUpdatePeriod** | 16 | | | Defines flags for update and logging modes and whether an update should be ACK'd (bits defined above) |
 | **gcsTelemetryUpdatePeriod** | 16 | | | Update period used by the GCS (only if telemetry mode is PERIODIC) |
 | **loggingUpdatePeriod** | 16 | | | Update period used by the logging module (only if logging mode is PERIODIC) |
+Telemetry handshake
+Telemetry between Copter Control and GCS over a serial link is established by a sequence of changes in the Status field of the FlightTelemetryStatus and GCSTelemetryStatus UAVObjects.  The sequence passes through Status values DISCONNECTED = 0, HANDSHAKEREQ = 1, HANDSHAKEACK = 2, and CONNECTED = 3 as in this example from the Feb 1, 2012 release.
+
+In a Serial Data Monitor the transmission looks like this:
+```
+Port opened by process "openpilotgcs.exe" (PID: 2812)
+
+ Answer: 27/01/2012 03:59:00 p.m..98164
+
+  3C 22 1D 00 E8 B7 75 3F 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 E5  
+
+ Request: 27/01/2012 03:59:00 p.m..98264 (+0.0010 seconds)
+
+  3C 23 08 00 E8 B7 75 3F 73 3C 22 1D 00 E4 46 C3 B6 01 00 00 10 41 00 00 F0 41 00 00 00 00 00 00 00 00 00 00 00 00 B2 
+
+ Answer: 27/01/2012 03:59:00 p.m..02064 (+0.0370 seconds)
+
+ 3C 23 08 00 E4 46 C3 B6 1B 3C 22 1D 00 E8 B7 75 3F 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 6A
+
+ Request: 27/01/2012 03:59:00 p.m..02164 (+0.0010 seconds)
+
+ 3C 23 08 00 E8 B7 75 3F 73 3C 22 1D 00 E4 46 C3 B6 03 00 00 1C 42 00 00 1C 42 00 00 00 00 00 00 00 00 00 00 00 00 09
+
+ Answer: 27/01/2012 03:59:00 p.m..13364 (+0.1110 seconds)
+
+  3C 23 08 00 E4 46 C3 B6 1B
+```
+
+An explanation of the above data is described in the next table:
 
 As you can see, every time that GCS sends an Object, it sends an Object Acknowledge Request which is responded to by the CC, and vice versa. The other important things are that the order of the bytes of Length and Object Id are swapped (ie. 0x0800 = d8), and the first byte of the data (in boldface font) represents the Status byte.
 
